@@ -72,38 +72,34 @@ function Products() {
 
             <div id="content">
               <section className="products">
-                <article>
-                  <Link to="/product"><img src={require("../images/11.jpg")} alt="" /></Link>
-                  <h3><Link to="/product">Lorem ipsum dolor</Link></h3>
-                  <h4><Link to="/product">$990.00</Link></h4>
-                  <Link to="/cart" className="btn-add">Add to cart</Link>
-                </article>
-                
-                <article>
-                  <Link to="/product"><img src={require("../images/12.jpg")} alt="" /></Link>
-                  <h3><Link to="/product">cupidatat non proident</Link></h3>
-                  <h4><Link to="/product">$1 200.00</Link></h4>
-                  <Link to="/cart" className="btn-add">Add to cart</Link>
-                </article>
+                <article key={item.item_num}>
+                  <Link to={`/rings/${item.item_num}`}>
+                  <img src={item.image_url} alt={item.prod_name} />
+                  </Link>
 
-                <article>
-                  <Link to="/product"><img src={require("../images/13.jpg")} alt="" /></Link>
-                  <h3><Link to="/product">Duis aute irure</Link></h3>
-                  <h4><Link to="/product">$2 650.00</Link></h4>
-                  <Link to="/cart" className="btn-add">Add to cart</Link>
-                </article>
+  <h3>
+    <Link to={`/rings/${item.item_num}`}>
+      {item.prod_name}
+    </Link>
+  </h3>
 
-                <article>
-                  <Link to="/product"><img src={require("../images/14.jpg")} alt="" /></Link>
-                  <h3><Link to="/product">magna aliqua</Link></h3>
-                  <h4><Link to="/product">$3 500.00</Link></h4>
-                  <Link to="/cart" className="btn-add">Add to cart</Link>
-                </article>
-                
+  <h4>
+    <Link to={`/rings/${item.item_num}`}>
+      ₹{item.price}
+    </Link>
+  </h4>
+
+  <Link to="/cart" className="btn-add">Add to cart</Link>
+</article>
+
+
               </section>
             </div>
           </div>
         </div>
       </div>
     </>
-  )
+  );
+}
+
+export default Products;
