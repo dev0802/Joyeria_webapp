@@ -1,23 +1,33 @@
 import React from "react";
-import {createBrowserRouter, Routes, Route } from "react-router-dom";
-
-import Header from "./Components/Header";
-import Navbar from "./Components/Navbar";
-import Slider from "./Components/Slider";
-import Quicklinks from "./Components/Quicklinks";
-import Footer from "./Components/Footer";
-import Products from "./Components/Products";
-import Cart from "./Components/Cart";
+// import {createBrowserRouter, RouterProvider } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
+import Header from "./Home-Components/Header";
+import Navbar from "./Home-Components/Navbar";
+import Slider from "./Home-Components/Slider";
+import Quicklinks from "./Home-Components/Quicklinks";
+import Footer from "./Home-Components/Footer";
+import Products from "./Home-Components/Products";
+import Product from "./Home-Components/Product";
+import Rings from "./Category-Components/Rings";
+import Necklaces from "./Category-Components/Necklaces";
+import Earrings from "./Category-Components/Earrings";
+import Cart from "./Home-Components/Cart";
+import Login from "./Home-Components/Login";
 
 function App() {
-  const router = createBrowserRouter([
-    {
-      path: "/",
-      element: <Header/>
-    }
-  ])
+  // const rt = createBrowserRouter([
+  //   {
+  //     path: "/",
+  //     element: <Header/>
+  //   },
+  //   {
+  //     path: "/cart",
+  //     element: <Cart/>
+  //   },
+  // ])
 
   return (
+
     <Routes>
 
       {/* ---------- HOME PAGE ---------- */}
@@ -25,9 +35,10 @@ function App() {
         path="/"
         element={
           <>
+
             <Header />
             <Navbar />
-            <Slider />        
+            <Slider />
             <Quicklinks />
             <Footer />
           </>
@@ -46,7 +57,82 @@ function App() {
           </>
         }
       />
-      <Route path="/cart" element={<Cart/>}/>
+      {/* <Route path="/cart" element={<Cart/>}/> */}
+      <Route
+        path="/rings"
+        element={
+          <>
+            <Header />
+            <Navbar />
+            <Rings />
+            <Footer />
+          </>
+        }
+      />
+
+      <Route
+        path="/necklaces"
+        element={
+          <>
+            <Header />
+            <Navbar />
+            <Necklaces />
+            <Footer />
+          </>
+        }
+      />
+
+      <Route
+        path="/earrings"
+        element={
+          <>
+            <Header />
+            <Navbar />
+            <Earrings />
+            <Footer />
+          </>
+        }
+      />
+
+      <Route
+        path="/cart"
+        element={
+          <>
+            <Header />
+            <Cart />
+            <Footer />
+          </>
+        }
+      />
+
+      <Route
+        path="/product"
+        element={
+          <>
+            <Product />
+            <Footer />
+          </>
+        }
+      />
+
+      <Route
+        path="/login"
+        element={
+          <>
+            <Login />
+          </>
+        }
+      />
+
+      <Route
+        path="/product/:category/:id"
+        element={
+          <>
+            <Header />
+            <Product />
+          </>
+        }
+      />
     </Routes>
   );
 }

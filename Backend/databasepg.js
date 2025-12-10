@@ -26,7 +26,15 @@ const earrings_db = new Pool({
 
 });
 
-module.exports = { rings_db, necklaces_db, earrings_db };
+const Cart = new Pool({
+    host:"localhost",
+    user: "postgres",
+    port: 5432,
+    password: "0802",
+    database: "Cart"
+});
+
+module.exports = { rings_db, necklaces_db, earrings_db, Cart };
 
 // rings.connect();
 // necklaces_db.connect();
